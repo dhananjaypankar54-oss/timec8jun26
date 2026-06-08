@@ -1,0 +1,159 @@
+<html>
+    <head>
+        <title>
+            Time Converter App by Kamal Sir
+        </title>
+
+        <style>
+            * { font-size: 50px;
+                text-align:center;
+                font-family: Cambria; }
+
+            body { background-color:lightyellow; }
+
+            .fc {
+                border: solid;
+                padding:1.5%;
+                width:60%;
+                margin:auto;
+                border-radius:30px;
+                background-color: white;
+            }
+        </style>
+
+        <script>
+            function convert(event)
+            {
+                event.preventDefault();
+
+                let time = document.getElementById("id_time");
+                let src = document.getElementById("id_src");
+                let dest = document.getElementById("id_dest");
+                let msg = document.getElementById("id_msg");
+
+                if (time.value === "")
+                {
+                    alert("please enter time");
+                    msg.textContent = "";
+                    time.focus();
+                    return;
+                }
+
+                let t = parseFloat(time.value);
+
+                if (t <= 0)
+                {
+                    alert("time shud be min of 0.1");
+                    msg.textContent = "";
+                    time.focus();
+                    return;
+                }
+
+                let ans = "";
+                let res = "";
+
+                if (src.value === "hr")
+                {
+                    if (dest.value === "hr")
+                    {
+                        ans = t;
+                        res = t + " hrs = " + ans.toFixed(2) + " hrs";
+                        msg.textContent = res;
+                    }
+                    else if (dest.value === "mi")
+                    {
+                        ans = t * 60;
+                        res = t + " hrs = " + ans.toFixed(2) + " minutes";
+                        msg.textContent = res;
+                    }
+                    else if (dest.value === "se")
+                    {
+                        ans = t * 3600;
+                        res = t + " hrs = " + ans.toFixed(2) + " seconds";
+                        msg.textContent = res;
+                    }
+                }
+
+                else if (src.value === "mi")
+                {
+                    if (dest.value === "hr")
+                    {
+                        ans = t / 60;
+                        res = t + " minutes = " + ans.toFixed(2) + " hrs";
+                        msg.textContent = res;
+                    }
+                    else if (dest.value === "mi")
+                    {
+                        ans = t;
+                        res = t + " minutes = " + ans.toFixed(2) + " minutes";
+                        msg.textContent = res;
+                    }
+                    else if (dest.value === "se")
+                    {
+                        ans = t * 60;
+                        res = t + " minutes = " + ans.toFixed(2) + " seconds";
+                        msg.textContent = res;
+                    }
+                }
+
+                else if (src.value === "se")
+                {
+                    if (dest.value === "hr")
+                    {
+                        ans = t / 3600;
+                        res = t + " seconds = " + ans.toFixed(2) + " hrs";
+                        msg.textContent = res;
+                    }
+                    else if (dest.value === "mi")
+                    {
+                        ans = t / 60;
+                        res = t + " seconds = " + ans.toFixed(2) + " minutes";
+                        msg.textContent = res;
+                    }
+                    else if (dest.value === "se")
+                    {
+                        ans = t;
+                        res = t + " seconds = " + ans.toFixed(2) + " seconds";
+                        msg.textContent = res;
+                    }
+                }
+            }
+        </script>
+    </head>
+
+    <body>
+        <h1>
+            Time Converter App
+        </h1>
+
+        <div class="fc">
+            <form onsubmit="convert(event)">
+                <input type="number" step="0.01"
+                       id="id_time"
+                       placeholder="Enter Time" />
+                <br/><br/>
+
+                <label> Source </label>
+                <select id="id_src">
+                    <option value="hr">Hour</option>
+                    <option value="mi">Minute</option>
+                    <option value="se">Second</option>
+                </select>
+
+                <label> Destination </label>
+                <select id="id_dest">
+                    <option value="hr">Hour</option>
+                    <option value="mi">Minute</option>
+                    <option value="se">Second</option>
+                </select>
+
+                <br/><br/>
+
+                <input type="submit"
+                       value="Convert" />
+            </form>
+        </div>
+
+        <h2 id="id_msg"></h2>
+    </body>
+</html>
